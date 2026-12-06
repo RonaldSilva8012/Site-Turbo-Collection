@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <title>Produtos - Turbo Collection</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+      /* Estilização dos Filtros */
+      .filtros-container {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+        justify-content: center;
+      }
+      .btn-filtro {
+        font-family: var(--mono);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 12px 20px;
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+        color: var(--text-dim);
+        cursor: pointer;
+        transition: all .2s ease;
+      }
+      .btn-filtro:hover, .btn-filtro.active {
+        border-color: var(--neon);
+        color: var(--neon);
+        box-shadow: 0 0 12px rgba(255, 0, 0, 0.2);
+      }
+      
+      .product-card .btn {
+        margin-top: 16px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Estilo aprimorado para o seletor de cores (swatches) */
+      .product-swatches {
+        display: flex;
+        gap: 8px;
+        margin: 12px 0 4px;
+        justify-content: center;
+      }
+      .swatch {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        cursor: pointer;
+        transition: transform .2s ease, border-color .2s ease;
+      }
+      .swatch:hover, .swatch.active {
+        transform: scale(1.2);
+        border-color: var(--neon) !important;
+        box-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+      }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Cursor -->
+    <div id="cursor-dot"></div>
+
+    <!-- ===== HEADER ===== -->
+<header id="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">TUR<span>BO</span>COLLECTION</a>
+
+    <!-- Menu Principal (Desktop e Overlay Mobile) -->
+    <nav class="main-nav" id="mobile-menu">
+      <ul>
+        <li><a href="vermais.html">Produtos</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="faq.html">Ajuda</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Buscar">
+        <img src="img/icone/search_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+      <!-- Botão Hamburger com ID adicionado -->
+      <button class="burger-btn" id="burger-btn" aria-label="Abrir Menu">
+        <img src="img/icone/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+      <button class="icon-btn" id="btn-abrir-carrinho" aria-label="Sacola">
+        <img src="img/icone/shopping_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+        <span class="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+    <main>
+      <!-- HERO CATÁLOGO -->
+      <section class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 40px;">
+        <div class="wrap">
+          <div class="hero-content">
+            <span class="eyebrow">Catálogo Completo</span>
+            <h1>Nossos <span class="accent">Drops</span></h1>
+            <p>Escolha sua coleção e garanta estampas exclusivas inspiradas na cultura automotiva e street.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUTOS E FILTROS -->
+      <section style="padding: 40px 0 100px;">
+        <div class="wrap">
+          
+          <!-- FILTROS DE CATEGORIA -->
+          <div class="filtros-container">
+            <button class="btn-filtro active" onclick="filtrarProdutos('todos', this)">Todos</button>
+            <button class="btn-filtro" onclick="filtrarProdutos('midnight', this)">Collection Midnight</button>
+            <button class="btn-filtro" onclick="filtrarProdutos('copa', this)">Collection Copa</button>
+            <button class="btn-filtro" onclick="filtrarProdutos('nerd', this)">Collection Nerd</button>
+            <button class="btn-filtro" onclick="filtrarProdutos('namorados', this)">Collection Namorados</button>
+            <button class="btn-filtro" onclick="filtrarProdutos('muscle', this)">Collection Brazilians</button>
+          </div>
+
+          <!-- GRID DE PRODUTOS -->
+          <div class="grid-products">
+
+            <!-- Abarth Vision (Collection Midnight) -->
+            <article class="product-card" data-categoria="midnight">
+              <div class="product-media">
+                <span class="tag low">Últimas unidades</span>
+                <img src="img/500frente.webp" alt="Foto frontal Abarth Vision" class="ph-front">
+                <img src="img/500.webp" alt="Foto verso Abarth Vision" class="ph-back">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Abarth Vision</p>
+                <p class="p-price">R$ 139,90</p>
+                <div class="product-swatches">
+                  <span class="swatch active" style="background:#f7f7f8" title="Off-white"></span>
+                </div>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Abarth Vision', 139.90, 'img/500frente.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Snail Boost Tee (Collection Midnight) -->
+            <article class="product-card" data-categoria="midnight">
+              <div class="product-media">
+                <img src="img/civicFrente.webp" alt="Foto frontal Snail Boost Tee" class="ph-front">
+                <img src="img/civicCostas.webp" alt="Foto verso Snail Boost Tee" class="ph-back">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Snail Boost Tee</p>
+                <p class="p-price">R$ 139,90</p>
+                <div class="product-swatches">
+                  <span class="swatch active" style="background:#fafafd" title="Branca"></span>
+                </div>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Snail Boost Tee', 139.90, 'img/civicFrente.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Der Kaiser -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">Alemanha</span>
+                <img src="./img/fusca.webp" alt="Der Kaiser" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Der Kaiser</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Der Kaiser', 139.90, './img/fusca.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Brasilia / Ronaldo -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">Brasil</span>
+                <img src="./img/brasilia.webp" alt="Brasil" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Ronaldo</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Ronaldo', 139.90, './img/brasilia.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Clio / Zidane -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">França</span>
+                <img src="./img/clio.webp" alt="França" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Zidane</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Zidane', 139.90, './img/clio.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Parati / Bruxo -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">Brasil</span>
+                <img src="./img/parati.webp" alt="Ronaldinho" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Bruxo</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Bruxo', 139.90, './img/parati.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Gol GTI / Fenômeno -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">Brasil</span>
+                <img src="./img/gti.webp" alt="Fenômeno" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Fenômeno</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Fenômeno', 139.90, './img/gti.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Grumett -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">Uruguai</span>
+                <img src="./img/grumett.webp" alt="Uruguai" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Obdulio Varela</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Obdulio Varela', 139.90, './img/grumett.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Uno / Ronaldinho -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">Brasil</span>
+                <img src="./img/uno.webp" alt="O Bruxo" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Ronaldinho (Uno)</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Ronaldinho (Uno)', 139.90, './img/uno.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Escort / Neymar (2 Cores) -->
+            <article class="product-card" data-categoria="copa">
+              <div class="product-media">
+                <span class="tag">Ford</span>
+                <img src="./img/NeymarBranca.webp" alt="Escort Neymar" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Escort</p>
+                <p class="p-price">R$ 139,90</p>
+                
+                <div class="product-swatches">
+                  <span class="swatch active" style="background:#ffffff" title="Branca" onclick="trocarCorSwatch(this, './img/NeymarBranca.webp')"></span>
+                  <span class="swatch" style="background:#1b3b22" title="Verde" onclick="trocarCorSwatch(this, './img/NeymarVerde.webp')"></span>
+                </div>
+
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Escort', 139.90, './img/NeymarBranca.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Opala Comodoro -->
+            <article class="product-card" data-categoria="muscle">
+              <div class="product-media">
+                <span class="tag">Comodoro</span>
+                <img src="./img/opalacomodoro.webp" alt="Comodoro" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Opala Comodoro</p>
+                <p class="p-price">R$ 190,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Opala Comodoro', 190.90, './img/opalacomodoro.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Chevette Surf (4 Cores) -->
+            <article class="product-card" data-categoria="muscle">
+              <div class="product-media">
+                <span class="tag">Chevas</span>
+                <img src="./img/ChevettePreto.webp" alt="Chevette Surf" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Chevette Surf</p>
+                <p class="p-price">R$ 139,90</p>
+                
+                <div class="product-swatches">
+                  <span class="swatch active" style="background:#0A0A0B" title="Preto" onclick="trocarCorSwatch(this, './img/ChevettePreto.webp')"></span>
+                  <span class="swatch" style="background:#ffffff" title="Branco" onclick="trocarCorSwatch(this, './img/ChevetteBranco.webp')"></span>
+                  <span class="swatch" style="background:#d8c8b0" title="Bege" onclick="trocarCorSwatch(this, './img/ChevetteBege.webp')"></span>
+                  <span class="swatch" style="background:#1b3b22" title="Verde" onclick="trocarCorSwatch(this, './img/ChevetteVerde.webp')"></span>
+                </div>
+
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Chevette Surf', 139.90, './img/ChevettePreto.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Opala SS -->
+            <article class="product-card" data-categoria="muscle">
+              <div class="product-media">
+                <span class="tag">Opala</span>
+                <img src="./img/OpalaSS.webp" alt="Opala SS" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Opala SS</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Opala SS', 139.90, './img/OpalaSS.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Saveiro Surfistinha (4 Cores) -->
+            <article class="product-card" data-categoria="muscle">
+              <div class="product-media">
+                <span class="tag">Saveiro</span>
+                <img src="./img/SurfBege.webp" alt="Saveiro Surfistinha" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Saveiro Surfistinha</p>
+                <p class="p-price">R$ 139,90</p>
+                
+                <div class="product-swatches">
+                  <span class="swatch active" style="background:#d8c8b0" title="Bege" onclick="trocarCorSwatch(this, './img/SurfBege.webp')"></span>
+                  <span class="swatch" style="background:#ffffff" title="Branca" onclick="trocarCorSwatch(this, './img/SurfBranca.webp')"></span>
+                  <span class="swatch" style="background:#0A0A0B" title="Preta" onclick="trocarCorSwatch(this, './img/SurfPreta.webp')"></span>
+                  <span class="swatch" style="background:#1b3b22" title="Verde" onclick="trocarCorSwatch(this, './img/SurfVerde.webp')"></span>
+                </div>
+
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Saveiro Surfistinha', 139.90, './img/SurfBege.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Saveiro Lowstyle / Cross (3 Cores) -->
+            <article class="product-card" data-categoria="muscle">
+              <div class="product-media">
+                <span class="tag">Cross</span>
+                <img src="./img/CrossBranca.webp" alt="Saveiro Lowstyle" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Saveiro Lowstyle</p>
+                <p class="p-price">R$ 139,90</p>
+                
+                <div class="product-swatches">
+                  <span class="swatch active" style="background:#ffffff" title="Branca" onclick="trocarCorSwatch(this, './img/CrossBranca.webp')"></span>
+                  <span class="swatch" style="background:#0A0A0B" title="Preta" onclick="trocarCorSwatch(this, './img/CrossPreta.webp')"></span>
+                  <span class="swatch" style="background:#1b3b22" title="Verde" onclick="trocarCorSwatch(this, './img/CrossVerde.webp')"></span>
+                </div>
+
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Saveiro Lowstyle', 139.90, './img/CrossBranca.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Monza / Love At -->
+            <article class="product-card" data-categoria="namorados">
+              <div class="product-media">
+                <span class="tag">Monza</span>
+                <img src="./img/MonzaLoveFrontalBranca.webp" alt="Monza Love At" class="ph-front">
+                <img src="img/MonzaLoveCostasBranca.webp" alt="Foto verso Monza Love At" class="ph-back">
+
+              </div>
+              <div class="product-info">
+                <p class="p-name">Monza Love At</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Monza Love At', 139.90, './img/MonzaLoveFrontalBranca.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Two Bodies -->
+            <article class="product-card" data-categoria="namorados">
+              <div class="product-media">
+                <span class="tag">Escort XR3</span>
+
+                <img src="img/TwoBodiesFrontalPreta.webp" alt="Foto frontal Two Bodies" class="ph-front">
+                <img src="./img/TwoBodiesCostasPreta.webp" alt="Foto verso Two Bodies" class="ph-back">
+
+              </div>
+              <div class="product-info">
+                <p class="p-name">Two Bodies</p>
+                <p class="p-price">R$ 159,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Two Bodies', 159.90, 'img/TwoBodiesFrontalPreta.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Einstein / Mecânico (2 Cores com Hover Ajustado) -->
+            <article class="product-card" data-categoria="nerd">
+              <div class="product-media">
+                <span class="tag">Einstein</span>
+                
+                <!-- Imagens Iniciais (Branca) -->
+                <img src="img/EinsteinFrontalBranca.webp" alt="Foto frontal Einstein" class="ph-front">
+                <img src="img/EinsteinCostasBranca.webp" alt="Foto verso Einstein" class="ph-back">
+              </div>
+              
+              <div class="product-info">
+                <p class="p-name">Einstein Engine</p>
+                <p class="p-price">R$ 190,90</p>
+
+                <div class="product-swatches">
+                  <!-- Branca: Frente Branca + Costas -->
+                  <span class="swatch active" style="background:#ffffff" title="Branca" 
+                        onclick="trocarCorSwatch(this, 'img/EinsteinFrontalBranca.webp', 'img/EinsteinCostasBranca.webp')"></span>
+                  
+                  <!-- Preta: Frente Preta + Costas -->
+                  <span class="swatch" style="background:#0A0A0B" title="Preta" 
+                        onclick="trocarCorSwatch(this, 'img/EinstenFrontal.webp', 'img/EinstenCostas.webp')"></span>
+                </div>
+
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Einstein', 190.90, 'img/EinsteinFrontalBranca.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Albert 147 (4 Cores) -->
+            <article class="product-card" data-categoria="nerd">
+              <div class="product-media">
+                <span class="tag">Albert</span>
+                
+                <img src="./img/AlbertBegeCostas.webp" alt="Albert 147" class="ph-back">
+                <img src="./img/AlbertBegeFrontal.webp" alt="Albert 147" class="ph-front">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Albert 147</p>
+                <p class="p-price">R$ 179,90</p>
+
+                <div class="product-swatches">
+                  <!-- Branca: Frente Branca + Costas -->
+                  <span class="swatch active" style="background:#ffffff" title="Branca" 
+                        onclick="trocarCorSwatch(this, 'img/AlbertFrontalBranca.webp', 'img/AlbertCostasBranca.webp')"></span>
+                  
+                  <!-- Preta: Frente Preta + Costas -->
+                  <span class="swatch" style="background:#0A0A0B" title="Preta" 
+                        onclick="trocarCorSwatch(this, 'img/AlbertFrontalPreta.webp', 'img/AlbertCostasPreta.webp')"></span>
+
+                        <!-- Preta: Frente Verde + Costas -->
+                  <span class="swatch" style="background:#184716" title="Verde" 
+                        onclick="trocarCorSwatch(this, 'img/AlbertFrontalVerde.webp', 'img/AlbertVerdeCostas.webp')"></span>
+
+                        <!-- Preta: Frente Bege + Costas -->
+                  <span class="swatch" style="background:#d6b88a" title="Bege" 
+                        onclick="trocarCorSwatch(this, 'img/AlbertBegeFrontal.webp', 'img/AlbertBegeCostas.webp')"></span>
+                </div>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Albert 147', 179.90, './img/AlbertBegeFrontal.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Marie / Porções Secretas (4 Cores) -->
+            <article class="product-card" data-categoria="nerd">
+              <div class="product-media">
+                <span class="tag">Marie</span>
+
+                <img src="./img/MarieFrontalBranca.webp" alt="Marie Porções Secretas" class="ph-front">
+                <img src="img/MarieCostasBranca.webp" alt="Foto verso da camiseta" class="ph-back">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Porções Secretas</p>
+                <p class="p-price">R$ 190,90</p>
+
+                 <div class="product-swatches">
+                  <!-- Branca: Frente Branca + Costas -->
+                  <span class="swatch active" style="background:#ffffff" title="Branca" 
+                        onclick="trocarCorSwatch(this, 'img/MarieFrontalBranca.webp', 'img/MarieCostasBranca.webp')"></span>
+                  
+                  <!-- Preta: Frente Preta + Costas -->
+                  <span class="swatch" style="background:#0A0A0B" title="Preta" 
+                        onclick="trocarCorSwatch(this, 'img/MarieFrontalPreta.webp', 'img/MarieCostasPreta.webp')"></span>
+
+                        <!-- Preta: Frente Verde + Costas -->
+                  <span class="swatch" style="background:#184716" title="Verde" 
+                        onclick="trocarCorSwatch(this, 'img/MarieFrontalVerde.webp', 'img/MarieCostasVerde.webp')"></span>
+
+                        <!-- Preta: Frente Bege + Costas -->
+                  <span class="swatch" style="background:#d6b88a" title="Bege" 
+                        onclick="trocarCorSwatch(this, 'img/MarieFrontalBege.webp', 'img/MarieCostasBege.webp')"></span>
+                </div>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Porções Secretas', 190.90, './img/MarieFrontalBranca.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Tesla / Obra Prima (3 Cores) -->
+            <article class="product-card" data-categoria="nerd">
+              <div class="product-media">
+                <span class="tag">Nikola Tesla</span>
+                <img src="./img/TeslaFrontalPreta.webp" alt="Tesla Obra Prima" class="ph-front">
+                <img src="img/TeslaCostasPreta.webp" alt="Foto verso da camiseta" class="ph-back">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Obra Prima (Tesla)</p>
+                <p class="p-price">R$ 169,90</p>
+
+                <div class="product-swatches">
+                  <!-- Branca: Frente Branca + Costas -->
+                  <span class="swatch active" style="background:#ffffff" title="Branca" 
+                        onclick="trocarCorSwatch(this, 'img/TeslaFrontalBranca.webp', 'img/TeslaCostasBranca.webp')"></span>
+                  
+                  <!-- Preta: Frente Preta + Costas -->
+                  <span class="swatch" style="background:#0A0A0B" title="Preta" 
+                        onclick="trocarCorSwatch(this, 'img/TeslaFrontalPreta.webp', 'img/TeslaCostasPreta.webp')"></span>
+
+                        <!-- Preta: Frente Bege + Costas -->
+                  <span class="swatch" style="background:#d6b88a" title="Bege" 
+                        onclick="trocarCorSwatch(this, 'img/TeslaFrontalBege.webp', 'img/TeslaCostasBege.webp')"></span>
+                </div>
+
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Obra Prima (Tesla)', 169.90, './img/TeslaFrontalPreta.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+            <!-- Kadett / Bodies -->
+            <article class="product-card" data-categoria="namorados">
+              <div class="product-media">
+                <span class="tag">Kadett</span>
+                <img src="img/KadettBodiesFrontalPreta.webp" alt="Foto frontal Kadett" class="ph-front">
+                <img src="./img/KadettBodiesCostasPreta.webp" alt="Foto verso Kadett" class="ph-back">
+              </div>
+              <div class="product-info">
+                <p class="p-name">Kadett Bodies</p>
+                <p class="p-price">R$ 139,90</p>
+                <button class="btn btn-primary" onclick="adicionarAoCarrinho('Kadett Bodies', 139.90, 'img/KadettBodiesFrontalPreta.webp')">Comprar agora</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">TUR<span style="color:var(--neon)">BO</span>COLLECTION</a>
+        <p>Streetwear pra quem vive a cultura automotiva. Camisetas oversized, estampas exclusivas, drops limitados.</p>
+        <div class="footer-social">
+         <a href="https://instagram.com/turbocollectionoficial" aria-label="Instagram" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/Instagram.webp" alt="Instagram" width="24" height="24">
+            </a><a href="https://tiktok.com/turbo.collectionoficial" aria-label="TikTok" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/tik tok.webp" alt="TikTok" width="24" height="24">
+            </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="trocas.html">Trocas e devoluções</a></li>
+          <li><a href="frete.html">Prazo de frete</a></li>
+          <li><a href="guia-tamanhos.html">Guia de tamanhos</a></li>
+          <li><a href="faq.html">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="sobre.html">Sobre a marca</a></li>
+           <li><a href="contato.html">Contato</a></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Drops exclusivos</h4>
+        <ul>
+          <li><a href="#newsletter">Cadastrar e-mail</a></li>
+          <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TURBO COLLECTION. Todos os direitos reservados.</p>
+      <div class="payment-icons">
+        <span>PIX</span><span>VISA</span><span>MASTER</span><span>BOLETO</span>
+      </div>
+    </div>
+  </div>
+</footer>
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+    <script src="carrinho.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/Camisas Turbo Collection/logo.png">
+    <title>Perguntas Frequentes - Turbo Collection</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+      /* Estilo customizado para os Accordions do FAQ */
+      .faq-item {
+        background: var(--bg-alt);
+        border: 1px solid var(--line);
+        margin-bottom: 12px;
+        transition: border-color .3s ease;
+      }
+      .faq-item[open] {
+        border-color: var(--neon);
+      }
+      .faq-title {
+        font-family: var(--display);
+        font-size: 16px;
+        text-transform: uppercase;
+        color: var(--text);
+        padding: 20px 24px;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+      }
+      .faq-title::-webkit-details-marker {
+        display: none;
+      }
+      .faq-title::after {
+        content: '+';
+        font-family: var(--mono);
+        font-size: 20px;
+        color: var(--neon);
+        transition: transform .2s ease;
+      }
+      .faq-item[open] .faq-title::after {
+        content: '-';
+      }
+      .faq-content {
+        padding: 0 24px 20px 24px;
+        color: var(--text-dim);
+        line-height: 1.7;
+        font-size: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 16px;
+      }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Cursor -->
+    <div id="cursor-dot"></div>
+
+   <!-- ===== HEADER ===== -->
+<header id="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">TUR<span>BO</span>COLLECTION</a>
+
+    <!-- Menu Principal (Desktop e Overlay Mobile) -->
+    <nav class="main-nav" id="mobile-menu">
+      <ul>
+        <li><a href="vermais.html">Produtos</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="faq.html">Ajuda</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+     <div class="header-icons">
+      <button class="icon-btn" aria-label="Buscar">
+        <img src="img/icone/search_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+      <!-- Botão Hamburger com ID adicionado -->
+      <button class="burger-btn" id="burger-btn" aria-label="Abrir Menu">
+        <img src="img/icone/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+      <button class="icon-btn" aria-label="Sacola">
+  <img src="img/icone/shopping_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+  <span class="cart-count">2</span>
+</button>
+    </div>
+  </div>
+</header>
+
+    <main>
+      <!-- HERO SEÇÃO -->
+      <section class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 40px;">
+        <div class="wrap">
+          <div class="hero-content">
+            <span class="eyebrow">Tire Suas Dúvidas</span>
+            <h1>Perguntas <span class="accent">Frequentes</span></h1>
+            <p>Respostas rápidas para as principais dúvidas sobre pedidos, estampas, envios e pagamentos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO FAQ -->
+      <section style="padding: 60px 0 100px;">
+        <div class="wrap" style="max-width: 900px;">
+          
+          <!-- ITEM 1 -->
+          <details class="faq-item">
+            <summary class="faq-title">Como funcionam os Drops e Lançamentos?</summary>
+            <div class="faq-content">
+              Nossas coleções são lançadas em formato de <strong>Drops exclusivos</strong> e com estoque limitado. Quando o lote de uma coleção esgota, não garantimos o reposicionamento da mesma estampa. Fique atento às nossas redes sociais para acompanhar as datas de lançamento.
+            </div>
+          </details>
+
+          <!-- ITEM 2 -->
+          <details class="faq-item">
+            <summary class="faq-title">Qual é o prazo para postagem do meu pedido?</summary>
+            <div class="faq-content">
+              Após a aprovação do pagamento, nosso prazo interno de separação, embalagem e envio aos Correios/transportadora é de até <strong>2 a 3 dias úteis</strong>. O prazo final para entrega depende do seu CEP e do frete escolhido no checkout.
+            </div>
+          </details>
+
+          <!-- ITEM 3 -->
+          <details class="faq-item">
+            <summary class="faq-title">Como faço para saber o tamanho ideal para mim?</summary>
+            <div class="faq-content">
+              Possuímos uma tabela detalhada na nossa página de <a href="guia-tamanhos.html" style="color: var(--neon); text-decoration: underline;">Guia de Tamanhos</a>. Recomendamos medir uma camiseta sua que sirva bem e comparar as medidas de largura e comprimento com as da nossa tabela.
+            </div>
+          </details>
+
+          <!-- ITEM 4 -->
+          <details class="faq-item">
+            <summary class="faq-title">Quais são as formas de pagamento aceitas?</summary>
+            <div class="faq-content">
+              Aceitamos pagamentos via <strong>PIX</strong> (com aprovação instantânea), Cartão de Crédito (com opção de parcelamento) e Boleto Bancário.
+            </div>
+          </details>
+
+          <!-- ITEM 5 -->
+          <details class="faq-item">
+            <summary class="faq-title">Posso realizar a troca caso a camiseta não sirva?</summary>
+            <div class="faq-content">
+              Sim! Você tem até <strong>7 dias corridos</strong> após o recebimento para solicitar a troca por tamanho ou modelo, desde que o produto esteja sem marcas de uso e com a etiqueta original. Acesse nossa página de <a href="trocas.html" style="color: var(--neon); text-decoration: underline;">Trocas e Devoluções</a> para mais detalhes.
+            </div>
+          </details>
+
+          <!-- ITEM 6 -->
+          <details class="faq-item">
+            <summary class="faq-title">Como recebo meu código de rastreamento?</summary>
+            <div class="faq-content">
+              Assim que sua encomenda for despachada, enviamos o código de rastreio e o link de acompanhamento automaticamente para o e-mail ou WhatsApp cadastrado no momento da compra.
+            </div>
+          </details>
+
+          <!-- BLOCO DE SUPORTE -->
+          <div style="margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+            <p style="font-family: var(--mono); font-size: 13px; color: var(--text-dim);">Não encontrou o que procurava?</p>
+            <a href="contato.html" class="btn btn-primary">Falar com Atendimento</a>
+          </div>
+
+        </div>
+      </section>
+    </main>
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">TUR<span style="color:var(--neon)">BO</span>COLLECTION</a>
+        <p>Streetwear pra quem vive a cultura automotiva. Camisetas oversized, estampas exclusivas, drops limitados.</p>
+        <div class="footer-social">
+         <a href="https://instagram.com/turbocollectionoficial" aria-label="Instagram" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/Instagram.png" alt="Instagram" width="24" height="24">
+            </a><a href="https://tiktok.com/turbo.collectionoficial" aria-label="TikTok" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/tik tok.webp" alt="TikTok" width="24" height="24">
+            </a>
+          <!-- <a href="https://youtube.com/seu-perfil" aria-label="Youtube" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/youtube.webp" alt="" width="24" height="24">
+            </a> -->
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="trocas.html">Trocas e devoluções</a></li>
+          <li><a href="frete.html">Prazo de frete</a></li>
+          <li><a href="guia-tamanhos.html">Guia de tamanhos</a></li>
+          <li><a href="faq.html">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="sobre.html">Sobre a marca</a></li>
+           <li><a href="contato.html">Contato</a></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Drops exclusivos</h4>
+        <ul>
+          <li><a href="#newsletter">Cadastrar e-mail</a></li>
+          <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TURBO COLLECTION. Todos os direitos reservados.</p>
+      <div class="payment-icons">
+        <span>PIX</span><span>VISA</span><span>MASTER</span><span>BOLETO</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <!-- Script leve para cursor -->
+    <!-- <script>
+      const dot = document.getElementById('cursor-dot');
+      if(dot) {
+        window.addEventListener('mousemove', e => {
+          dot.style.left = e.clientX + 'px';
+          dot.style.top = e.clientY + 'px';
+        });
+      }
+    </script> -->
+    
+    <script src="script.js"></script>
+    <script src="carrinho.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/Camisas Turbo Collection/logo.png">
+    <title>Cadastro - Turbo Collection</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Cursor -->
+    <div id="cursor-dot"></div>
+
+   <!-- ===== HEADER ===== -->
+<header id="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">TUR<span>BO</span>COLLECTION</a>
+
+    <!-- Menu Principal (Desktop e Overlay Mobile) -->
+    <nav class="main-nav" id="mobile-menu">
+      <ul>
+        <li><a href="vermais.html">Produtos</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="faq.html">Ajuda</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Buscar">
+        <img src="img/icone/search_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+      <!-- Botão Hamburger com ID adicionado -->
+      <button class="burger-btn" id="burger-btn" aria-label="Abrir Menu">
+        <img src="img/icone/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+       <button class="icon-btn" id="btn-abrir-carrinho" aria-label="Sacola">
+        <img src="img/icone/shopping_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+        <span class="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+    <main>
+      <!-- SEÇÃO HERO / FORMULÁRIO CENTRALIZADO -->
+      <section class="hero" style="min-height: 85vh; align-items: center;">
+        <div class="wrap" style="width: 100%;">
+          
+          <div style="max-width: 580px; margin: 0 auto; text-align: center; background: var(--bg-alt); border: 1px solid var(--line); padding: 48px 32px; position: relative;">
+            
+            <span class="eyebrow" style="justify-content: center; margin-bottom: 16px;">Early Access & Drops</span>
+            <h1 style="font-size: clamp(28px, 5vw, 42px); margin-bottom: 16px;">Entre para o <span class="accent">Grid</span></h1>
+            
+            <p style="color: var(--text-dim); font-size: 15px; line-height: 1.6; margin-bottom: 32px;">
+              Cadastre seu e-mail para receber avisos de novos <strong>Drops exclusivos</strong>, cupons VIP e acumular seus primeiros <strong>50 KM no Turbo Club</strong>.
+            </p>
+
+            <!-- FORMULÁRIO -->
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Cadastro realizado com sucesso!');" style="display: flex; flex-direction: column; gap: 16px;">
+              
+              <div style="text-align: left;">
+                <label style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 6px;">Seu Nome</label>
+                <input type="text" placeholder="Digite seu nome completo" required style="width: 100%; background: var(--bg); border: 1px solid var(--line); padding: 16px; color: var(--text); font-family: var(--body); font-size: 14px; outline: none; transition: border-color .3s ease;" onfocus="this.style.borderColor='var(--neon)'" onblur="this.style.borderColor='var(--line)'">
+              </div>
+
+              <div style="text-align: left;">
+                <label style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 6px;">Seu Melhor E-mail</label>
+                <input type="email" placeholder="seuemail@exemplo.com" required style="width: 100%; background: var(--bg); border: 1px solid var(--line); padding: 16px; color: var(--text); font-family: var(--body); font-size: 14px; outline: none; transition: border-color .3s ease;" onfocus="this.style.borderColor='var(--neon)'" onblur="this.style.borderColor='var(--line)'">
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%; margin-top: 12px; padding: 18px;">
+                Garantir Acesso VIP ⚡
+              </button>
+
+            </form>
+
+            <p class="micro-note" style="margin-top: 20px; font-size: 10px;">
+              <span class="dot">●</span> Sem spam. Respeitamos sua privacidade conforme nossa <a href="privacidade.html" style="color: var(--neon); text-decoration: underline;">Política de Privacidade</a>.
+            </p>
+
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">TUR<span style="color:var(--neon)">BO</span>COLLECTION</a>
+        <p>Streetwear pra quem vive a cultura automotiva. Camisetas oversized, estampas exclusivas, drops limitados.</p>
+        <div class="footer-social">
+         <a href="https://instagram.com/turbocollectionoficial" aria-label="Instagram" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/Instagram.png" alt="Instagram" width="24" height="24">
+            </a><a href="https://tiktok.com/turbo.collectionoficial" aria-label="TikTok" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/tik tok.webp" alt="TikTok" width="24" height="24">
+            </a>
+          <!-- <a href="https://youtube.com/seu-perfil" aria-label="Youtube" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/youtube.webp" alt="" width="24" height="24">
+            </a> -->
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="trocas.html">Trocas e devoluções</a></li>
+          <li><a href="frete.html">Prazo de frete</a></li>
+          <li><a href="guia-tamanhos.html">Guia de tamanhos</a></li>
+          <li><a href="faq.html">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="sobre.html">Sobre a marca</a></li>
+           <li><a href="contato.html">Contato</a></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Drops exclusivos</h4>
+        <ul>
+          <li><a href="#newsletter">Cadastrar e-mail</a></li>
+          <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TURBO COLLECTION. Todos os direitos reservados.</p>
+      <div class="payment-icons">
+        <span>PIX</span><span>VISA</span><span>MASTER</span><span>BOLETO</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <!-- Script leve para cursor -->
+    <!-- <script>
+      const dot = document.getElementById('cursor-dot');
+      if(dot) {
+        window.addEventListener('mousemove', e => {
+          dot.style.left = e.clientX + 'px';
+          dot.style.top = e.clientY + 'px';
+        });
+      }
+    </script> -->
+
+    <script src="script.js"></script>
+    <script src="carrinho.js"></script>
+</body>
+</html>

@@ -1,191 +1,304 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="img/Camisas Turbo Collection/logo.png">
-    <title>Turbo Collection</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Turbo Collection — Streetwear Automotivo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
+
+<div id="cursor-dot"></div>
+
+<!-- ===== TACHOMETER (signature scroll element) ===== -->
+<div id="tach" aria-hidden="true">
+  <svg viewBox="0 0 100 100">
+    <path id="tach-track" d="M 15 78 A 40 40 0 1 1 85 78" fill="none" stroke="#2A2A2E" stroke-width="6" stroke-linecap="round"/>
+    <path id="tach-fill" d="M 15 78 A 40 40 0 1 1 85 78" fill="none" stroke="#C6FF3D" stroke-width="6" stroke-linecap="round"
+      stroke-dasharray="219" stroke-dashoffset="219"/>
+    <text x="50" y="60" text-anchor="middle" class="tach-value" id="tach-value">0</text>
+    <text x="50" y="72" text-anchor="middle" class="tach-label">RPM x1000</text>
+  </svg>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="site-header">
+  <div class="wrap">
+    <a href="#" class="logo">TUR<span>BO</span>COLLECTION</a>
+
+    <!-- Menu Principal (Desktop e Overlay Mobile) -->
+    <nav class="main-nav" id="mobile-menu">
+      <ul>
+         <li><a href="vermais.html">Produtos</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="faq.html">Ajuda</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Buscar">
+        <img src="img/icone/search_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+      <!-- Botão Hamburger com ID adicionado -->
+      <button class="burger-btn" id="burger-btn" aria-label="Abrir Menu">
+        <img src="img/icone/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+      </button>
+      
+        <button class="icon-btn" id="btn-abrir-carrinho" aria-label="Sacola">
+        <img src="img/icone/shopping_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+        <span class="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="img/CaveiraTurbo1.mp4" type="video/mp4">
+    Seu navegador não suporta vídeos em HTML5.
+</video>
+  <div class="wrap hero-content">
+    <span class="eyebrow">Drop 004 · Disponível agora</span>
+    <h1>Turbo.<br>Collection.<br><span class="accent">Pshhi.</span></h1>
+    <p>Camisetas oversized de alta gramatura com estampas exclusivas da cultura automotiva. Peças limitadas, pra quem entende de malha boa e de carro baixo.</p>
+    <div class="cta-row">
+      <a href="vermais.html" class="btn btn-primary">Garanta a sua →</a>
+      <a href="#drop" class="btn btn-ghost">Ver lançamentos</a>
+    </div>
+    <p class="micro-note"><span class="dot">●</span> Edição limitada — estoque não repõe</p>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>TURBO COLLECTION</span><span>★</span><span>OVERSIZED</span><span>★</span><span>ESTAMPA EXCLUSIVA</span><span>★</span><span>ALTA GRAMATURA</span><span>★</span>
+    <span>TURBO COLLECTION</span><span>★</span><span>OVERSIZED</span><span>★</span><span>ESTAMPA EXCLUSIVA</span><span>★</span><span>ALTA GRAMATURA</span><span>★</span>
+  </div>
+</div>
+
+<!-- ===== PRODUCT GRID ===== -->
+<section id="drop">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2>Drop atual</h2>
+        <p>Peças limitadas. Quando esgota, não volta.</p>
+      </div>
+      <a href="vermais.html" class="see-all">Ver todos →</a>
+    </div>
+
+    <div class="grid-products reveal">
+      <!-- repita este bloco .product-card para cada produto -->
+      <article class="product-card">
+  <div class="product-media">
+    <span class="tag low">Últimas unidades</span>
     
-    <header>
-        
-        <div class="logo"> Turbo Collection </div>
-        
-        <nav>
-           <ul>
+    <!-- Imagem Frontal -->
+    <img src="img/500frente.webp" alt="Foto frontal da camiseta" class="ph-front">
+    
+    <!-- Imagem do Verso -->
+    <img src="img/500.webp" alt="Foto verso da camiseta" class="ph-back">
+  </div>
+<!-- </article> -->
+        <div class="product-info">
+          <p class="p-name">Abarth Vision</p>
+          <p class="p-price">R$ 139,90</p>
+          <div class="product-swatches">
+            <span class="swatch" style="background:#f7f7f8"></span>
+            <!-- <span class="swatch" style="background:#3a3a3a"></span> -->
+          </div>
+        </div>
+      </article>
 
-            <li><a href="index.html">Home</a></li>
-            <li><a href="produtos.html">Produtos</a></li>
-            <li><a href="contato.html">Contato</a></li>
-           
+      <article class="product-card">
+        <div class="product-media">
+          <img src="img/civicFrente.webp" alt="Foto frontal da camiseta" class="ph-front">
+         <img src="img/civicCostas.webp" alt="Foto verso da camiseta" class="ph-back">
+        </div>
+        <div class="product-info">
+          <p class="p-name">Snail Boost Tee</p>
+          <p class="p-price">R$ 139,90</p>
+          <div class="product-swatches">
+            <span class="swatch" style="background:#fafafd"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-media">
+          <span class="tag">Em breve</span>
+          <img src="img/GalaxieFrontal.webp" alt="Foto frontal da camiseta" class="ph-front">
+         <img src="img/GalaxieCostas.webp" alt="Foto verso da camiseta" class="ph-back">
+        </div>
+        <div class="product-info">
+          <p class="p-name">Obit '67</p>
+          <p class="p-price">R$ ???,??</p>
+          <div class="product-swatches">
+            <span class="swatch" style="background:#093f12"></span>
+            <!-- <span class="swatch" style="background:#8A8A8E"></span> -->
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-media">
+          <span class="tag">Em breve</span>
+          <img src="img/PenelopeFrente.webp" alt="Foto frontal da camiseta" class="ph-front">
+         <img src="img/PenelopeCostas.webp" alt="Foto verso da camiseta" class="ph-back">
+        </div>
+        <div class="product-info">
+          <p class="p-name">Penelope Charmosa</p>
+          <p class="p-price">R$ ???,??</p>
+          <div class="product-swatches">
+            <span class="swatch" style="background:#fd91c4"></span>
+            <!-- <span class="swatch" style="background:#fbfbfd"></span> -->
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT / CULTURE ===== -->
+<section id="cultura">
+  <div class="wrap about">
+    <div class="about-media reveal">
+  <img src="img/Santana.webp" alt="Foto da camisa Santana">
+</div>
+    <div class="about-text reveal">
+      <h2>Não é só uma camiseta.<br>É um manifesto.</h2>
+      <p>Tudo começou no estacionamento, no encontro de sábado à noite, no som do escape e no carro deitado no chão. A gente cresceu vendo suspensão a ar, rodas estufadas e pintura que conta uma história.</p>
+      <p>Cada estampa nasce de um carro de verdade — rebaixado, modificado, com identidade. E cada camiseta é feita pra durar: malha 100% algodão penteado, alta gramatura, corte oversized que cai do jeito certo.</p>
+      <div class="about-badges">
+        <span class="badge">100% algodão</span>
+        <span class="badge">Alta gramatura</span>
+        <span class="badge">Estampa exclusiva</span>
+        <span class="badge">Corte oversized</span>
+      </div>
+      <a href="sobre.html" class="btn btn-ghost">Conheça a história</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UGC / SOCIAL PROOF ===== -->
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><h2>Na rua, no drift</h2></div>
+    </div>
+    
+    <div class="ugc-grid reveal">
+      <div class="ugc-item">
+        <img src="img/cliente/Cliente 1.webp" alt="Cliente usando Turbo Collection">
+      </div>
+      <div class="ugc-item">
+        <img src="img/cliente/Cliente2.webp" alt="Cliente usando Turbo Collection">
+      </div>
+      <div class="ugc-item">
+        <img src="img/cliente/Cliente3.webp" alt="Cliente usando Turbo Collection">
+      </div>
+      <div class="ugc-item">
+        <img src="img/cliente/Cliente4.webp" alt="Cliente usando Turbo Collection">
+      </div>
+      <div class="ugc-item">
+        <img src="img/cliente/Cliente 5.webp" alt="Cliente usando Turbo Collection">
+      </div>
+    </div>
+    
+    <p class="ugc-hashtag">#TURBOCOLLECTIONOFICIAL — marque a gente</p>
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<section id="trust" style="padding:0 0 90px;">
+  <div class="wrap">
+    <div class="trust reveal">
+      <div class="trust-item"><span class="ico">▲</span> Envio para todo o Brasil</div>
+      <div class="trust-item"><span class="ico">↺</span> Troca fácil em 30 dias</div>
+      <div class="trust-item"><span class="ico">◆</span> Pagamento seguro</div>
+      <div class="trust-item"><span class="ico">▤</span> Guia de medidas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter" id="newsletter">
+  <div class="wrap reveal">
+    <h2>Entre pra garagem.</h2>
+    <p>Cadastre seu e-mail e seja o primeiro a saber dos drops exclusivos, antes de todo mundo.</p>
+    <form class="nl-form" id="nl-form">
+      <input type="email" placeholder="seu@email.com" required aria-label="E-mail">
+      <button type="submit">Quero acesso</button>
+    </form>
+    <p class="nl-status" id="nl-status"></p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">TUR<span style="color:var(--neon)">BO</span>COLLECTION</a>
+        <p>Streetwear pra quem vive a cultura automotiva. Camisetas oversized, estampas exclusivas, drops limitados.</p>
+        <div class="footer-social">
+         <a href="https://instagram.com/turbocollectionoficial" aria-label="Instagram" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/Instagram.png" alt="Instagram" width="24" height="24">
+            </a><a href="https://tiktok.com/turbo.collectionoficial" aria-label="TikTok" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/tik tok.webp" alt="TikTok" width="24" height="24">
+            </a>
+          <!-- <a href="https://youtube.com/seu-perfil" aria-label="Youtube" style="border: none;" target="_blank" rel="noopener noreferrer">
+            <img src="img/youtube.webp" alt="" width="24" height="24">
+            </a> -->
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="trocas.html">Trocas e devoluções</a></li>
+          <li><a href="frete.html">Prazo de frete</a></li>
+          <li><a href="guia-tamanhos.html">Guia de tamanhos</a></li>
+          <li><a href="faq.html">Perguntas frequentes</a></li>
         </ul>
-        </nav>
-        
-    </header>
-
-    <main class="container">
-        <div class="tech-circle">
-            <div class="circle"></div>
-            <div class="circle"></div> <!-- circulos ao fundo do site -->
-            <div class="circle"></div>
-            <div class="circle"></div>
-        </div>
-
-        <div class="list">
-            <div class="item active"><!--quando não existe duas palavras separadas por espaços o html entende que são duas classes -->
-                <div class="product-img">
-                    <img src="./img/Camisas Turbo Collection/fusca.webp" alt="Turbo Collection Alemanha">
-                </div>
-                <div class="content">
-                    <p class="product-tag"> Novo Lançamento</p>
-                    <p class="product-name">Der Kaiser: Engenharia de Fusca, Alma de Campeão</p>
-                    <p class="description">
-                        A Turbo Collection apresenta o encontro de dois gigantes alemães.
-                        De um lado, o Fusca [1935-2003], o carro que motorizou nações com sua
-                        engenharia indestrutível. Do outro, a seleção campeã da Copa do Mundo de 1974.
-                        Esta camiseta preta premium traz a fusão perfeita: o Fusca Vermelho em destaque,
-                        cercado pelos títulos de '74, Bundesliga e Ballon d'Or. Uma peça exclusiva para 
-                        colecionadores de histórias.
-                    </p>
-                    <button class="btn">Saiba Mais</button>
-                </div>
-            </div> 
-            <div class="item">
-                <div class="product-img">
-                    <img src="./img/Camisas Turbo Collection/clio.webp" alt="Turbo Collection França">
-                </div>
-                <div class="content">
-                    <p class="product-tag"> Novo Lançamento</p>
-                    <p class="product-name">The Zidane Legend: Engenharia Francesa, Classe Mundial</p>
-                    <p class="description">
-                      A Turbo Collection une o ápice da engenharia ao gênio do futebol arte.
-                      De um lado, o Clio V6 [2003-2005], ícone de motor central e ousadia técnica. Do outro, Zinédine Zidane, o maestro que imortalizou a camisa 10 com a Copa de '98, a Champions de 2002 e a Ballon d’Or.
-                      Esta peça premium celebra a precisão francesa, fundindo a potência das pistas com a elegância dos gramados.
-                      Uma peça exclusiva para colecionadores de histórias.
-                    </p>
-                    <button class="btn">Saiba Mais</button>
-                </div>
-                </div>
-            </div> 
-            <div class="item">
-                <div class="product-img">
-                    <img src="./img/Camisas Turbo Collection/brasilia.webp" alt="Turbo Collection Brasil">
-                </div>
-                <div class="content">
-                    <p class="product-tag"> Novo Lançamento</p>
-                    <p class="product-name">O Legado da Linha de Frente: VW Brasília & O Pentacampeonato</p>
-                    <p class="description">
-                        A Turbo Collection apresenta a definição do clássico brasileiro.
-                        A VW Brasília [1973-1982], com seu design atemporal e presença inconfundível, 
-                        encontra a era de ouro da Seleção Canarinho. Esta peça celebra a hegemonia mundial 
-                        de 1994 e 2002, unindo a robustez mecânica nacional ao talento puro dos nossos 
-                        maiores "Idols". Uma estampa selecionada para quem carrega o orgulho da nossa 
-                        engenharia e a glória das nossas estrelas.
-                    </p>
-                    <button class="btn">Saiba Mais</button>
-                </div>
-            </div> 
-            <div class="item">
-                <div class="product-img">
-                    <img src="./img/Camisas Turbo Collection/parati.webp" alt="Turbo Collection Parati">
-                </div>
-                <div class="content">
-                    <p class="product-tag"> Novo Lançamento</p>
-                    <p class="product-name">O Bruxo: Engenharia Quadrada, Magia Infinita</p>
-                    <p class="description">
-                        De um lado, a Parati CL [1992-1993], o clássico "quadrado" que transportou gerações com robustez e estilo. Do outro, a genialidade de Ronaldinho Gaúcho, o Bruxo que encantou o mundo com dribles impossíveis e um sorriso no rosto.
-                        Esta estampa exclusiva destaca a fusão entre a força da Parati e as maiores glórias do camisa 10: a Copa do Mundo de 2002, a Ballon d’Or de 2005 e a Libertadores de 2013. Uma homenagem à autenticidade e ao espetáculo, das ruas aos gramados.
-                        Uma peça exclusiva para colecionadores de histórias.
-                    </p>
-                    <button class="btn">Saiba Mais</button>
-                </div>
-            </div> 
-            <div class="item">
-                <div class="product-img">
-                    <img src="./img/Camisas Turbo Collection/gti.webp" alt="Turbo Collection Ronaldo">
-                </div>
-                <div class="content">
-                    <p class="product-tag"> Novo Lançamento</p>
-                    <p class="product-name">O Fenômeno: Injeção de Potência, Instinto de Craque</p>
-                    <p class="description">
-                        A Turbo Collection apresenta o encontro entre o pioneirismo técnico e o poder de finalização.
-                        De um lado, o Gol GTI [1980-2022], o primeiro carro nacional com injeção eletrônica, que redefiniu o conceito de esportividade nas ruas brasileiras. Do outro, Ronaldo Fenômeno, o camisa 9 que superou limites para se tornar o maior pesadelo das defesas adversárias.
-                        Esta camiseta verde premium celebra o domínio absoluto: o icônico Gol Amarelo cercado pelas glórias do craque, como o Penta em 2002, os prêmios de Melhor do Mundo pela FIFA e a lendária Ballon d'Or. Uma homenagem à velocidade e ao impacto de quem nasceu para ser o melhor.
-                        Uma peça exclusiva para colecionadores de histórias.
-                    </p>
-                    <button class="btn">Saiba Mais</button>
-                </div>
-            </div> 
-            <div class="item">
-                <div class="product-img">
-                    <img src="./img/Camisas Turbo Collection/grumett.webp" alt="Turbo Collection Uruguai previa 1">
-                </div>
-                <div class="content">
-                    <p class="product-tag"> Novo Lançamento</p>
-                    <p class="product-name">Grumett '77: O Esportivo Uruguaio veste a História de 1950</p>
-                    <p class="description">
-                        O encontro entre a raridade automotiva e a imortalidade do futebol. 
-                        De um lado, o Grumett Sport [1977-1982], o esportivo uruguaio com alma de fibra. 
-                        Do outro, o histórico de Obdulio Varela e a Copa do Mundo de 1950. 
-                        Esta peça da Turbo Collection traz o equilíbrio perfeito entre o automobilismo 
-                        local e o orgulho nacional uruguaio. Uma peça exclusiva, desenhada para quem 
-                        exige história, personalidade e um design que atravessa décadas.
-                    </p>
-                    <button class="btn">Saiba Mais</button>
-                </div>
-            </div>
-            <div class="item">
-                  <div class="product-img">
-                    <img src="./img/Camisas Turbo Collection/uno.webp" alt="Turbo Collection Uno">
-                </div>
-                <div class="content">
-                    <p class="product-tag"> Novo Lançamento</p>
-                    <p class="product-name">O Rei da Rua: Magia no Asfalto, Lenda no Gramado</p>
-                    <p class="description">
-                        A Turbo Collection celebra o encontro entre a agilidade urbana e o espetáculo do "Joga Bonito".
-                        De um lado, o lendário Fiat Uno Turbo [1994-1996], o primeiro carro nacional turbinado de fábrica que se tornou o "Rei da Escada" por sua velocidade incomparável. Do outro, o gênio Ronaldinho Gaúcho, o Bruxo que transformou o futebol em arte pura.
-                        Esta peça exclusiva une a potência do Uno 1.4 Turbo às conquistas máximas do craque: a Copa do Mundo de 2002 e a Ballon d’Or de 2005. Uma homenagem àqueles que, com leveza e precisão, desafiaram a lógica e conquistaram o topo.
-                        Uma peça exclusiva para colecionadores de histórias.
-                    </p>
-                    <button class="btn">Saiba Mais</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="arrows">
-
-            <button class="arrow-btn" id="prev">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" class="bi bi-caret-left-fill" viewBox="0 0 16 16">
-                    <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
-                </svg>
-            </button>
-
-            <button class="arrow-btn" id="next">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
-                     <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
-                </svg>
-            </button>
-        </div>
-
-        <div class="indicators">
-            <div class="numbers">01</div>
-            <div class="dots">
-                <div class="dot active"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-            </div>
-        </div>
-    </main>
-
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="sobre.html">Sobre a marca</a></li>
+           <li><a href="contato.html">Contato</a></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Drops exclusivos</h4>
+        <ul>
+          <li><a href="#newsletter">Cadastrar e-mail</a></li>
+          <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TURBO COLLECTION. Todos os direitos reservados.</p>
+      <div class="payment-icons">
+        <span>PIX</span><span>VISA</span><span>MASTER</span><span>BOLETO</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script src="carrinho.js"></script>
 </body>
-<script src="js/main.js"> </script>
 </html>
