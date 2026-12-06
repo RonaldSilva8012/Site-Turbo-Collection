@@ -10,6 +10,42 @@
     <link rel="stylesheet" href="style.css">
     
     <style>
+      /* ===== HERO ANIMADO (banner com chuva + neon) ===== */
+      .tc-hero{position:relative;min-height:88vh;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:110px 0 clamp(28px,6vh,64px);background:#050505}
+      .tc-stage{position:absolute;inset:0;overflow:hidden;z-index:0}
+      .tc-bg{position:absolute;inset:-6%;background:url("img/turbo-hero.webp") center 35%/cover no-repeat;animation:tcDrift 18s ease-in-out infinite alternate;z-index:0;will-change:transform}
+      @keyframes tcDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-1.5%,0)}}
+      .tc-glow{position:absolute;inset:0;z-index:1;mix-blend-mode:screen;background:radial-gradient(60% 40% at 50% 22%,rgba(255,40,140,.4),transparent 70%),radial-gradient(40% 30% at 85% 15%,rgba(255,170,0,.3),transparent 70%);animation:tcNeon 5s infinite}
+      @keyframes tcNeon{0%,100%{opacity:1}42%{opacity:.85}44%{opacity:.3}46%{opacity:.95}48%{opacity:.45}50%{opacity:1}}
+      #tc-rain{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+      .tc-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.7) 0,transparent 25%,transparent 45%,rgba(5,5,5,.92) 100%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(5,5,5,.8))}
+      .tc-hero .wrap{position:relative;z-index:1;width:100%}
+      .tc-copy{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+      .tc-hero h1{font-family:'Archivo Black',Impact,sans-serif;font-size:clamp(2.6rem,7.5vw,6.5rem);line-height:.92;text-transform:uppercase;max-width:9ch;margin:0;text-shadow:0 0 40px rgba(225,6,0,.55)}
+      .tc-side{max-width:34ch}
+      .tc-side p{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;line-height:1.5;opacity:.88;margin:0 0 20px}
+      .tc-side .btn{box-shadow:0 0 28px rgba(225,6,0,.55)}
+
+      /* Celular: a imagem inteira aparece em cima e o texto vai embaixo */
+      @media(max-width:768px){
+        .tc-hero{display:block;min-height:0;padding:0 0 36px}
+        .tc-stage{position:relative;inset:auto;margin-top:64px;aspect-ratio:4/3;width:100%}
+        .tc-bg{inset:-4%;background-position:center}
+        .tc-shade{background:linear-gradient(180deg,rgba(5,5,5,.55) 0,transparent 22%,transparent 60%,#050505 100%)}
+        .tc-hero .wrap{margin-top:-28px}
+        .tc-copy{flex-direction:column;align-items:flex-start;gap:16px}
+        .tc-hero h1{font-size:clamp(2.1rem,11vw,3.2rem);max-width:none}
+        .tc-side{max-width:none;width:100%}
+        .tc-side p{font-size:1rem;margin-bottom:16px}
+        .tc-side .btn{display:flex;width:100%;justify-content:center}
+      }
+
+      /* "Reduzir movimento" ativo no sistema: mantém animação, só mais suave e sem piscar */
+      @media(prefers-reduced-motion:reduce){
+        .tc-bg{animation-duration:50s}
+        .tc-glow{animation:none}
+      }
+
       /* Estilização dos Filtros */
       .filtros-container {
         display: flex;
@@ -103,19 +139,27 @@
 </header>
 
     <main>
-      <!-- HERO CATÁLOGO -->
-      <section class="hero" style="min-height: 40vh; align-items: flex-end; padding-bottom: 40px;">
+      <!-- HERO ANIMADO -->
+      <section class="tc-hero">
+        <div class="tc-stage">
+          <div class="tc-bg" role="img" aria-label="Esqueleto de boné olhando a vitrine neon da Turbo Collection sob chuva"></div>
+          <div class="tc-glow"></div>
+          <canvas id="tc-rain" aria-hidden="true"></canvas>
+          <div class="tc-shade"></div>
+        </div>
         <div class="wrap">
-          <div class="hero-content">
-            <span class="eyebrow">Catálogo Completo</span>
-            <h1>Nossos <span class="accent">Drops</span></h1>
-            <p>Escolha sua coleção e garanta estampas exclusivas inspiradas na cultura automotiva e street.</p>
+          <div class="tc-copy">
+            <h1>Nossos Drops</h1>
+            <div class="tc-side">
+              <p>Escolha sua coleção e garanta estampas exclusivas inspiradas na cultura automotiva e street.</p>
+              <a class="btn btn-primary" href="#catalogo">Ver coleção</a>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- PRODUTOS E FILTROS -->
-      <section style="padding: 40px 0 100px;">
+      <section id="catalogo" style="padding: 40px 0 100px;">
         <div class="wrap">
           
           <!-- FILTROS DE CATEGORIA -->
@@ -588,5 +632,23 @@
     <!-- SCRIPTS -->
     <script src="script.js"></script>
     <script src="carrinho.js"></script>
+
+    <!-- Chuva do hero -->
+    <script>
+    (function(){
+      var c=document.getElementById('tc-rain');if(!c)return;
+      var x=c.getContext('2d'),d=[],W,H,r=1;
+      var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var k=calm?.5:1;
+      function size(){r=devicePixelRatio||1;W=c.width=c.clientWidth*r;H=c.height=c.clientHeight*r;
+        d=[];var n=Math.min(calm?120:240,Math.max(60,c.clientWidth/5));
+        for(var i=0;i<n;i++)d.push({x:Math.random()*W,y:Math.random()*H,l:(14+Math.random()*24)*r,v:(10+Math.random()*12)*r*k,a:.25+Math.random()*.4});}
+      function tick(){x.clearRect(0,0,W,H);x.lineWidth=Math.max(1,r*.9);
+        for(var i=0;i<d.length;i++){var p=d[i];x.strokeStyle='rgba(210,222,255,'+p.a+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.l*.15,p.y+p.l);x.stroke();
+          p.y+=p.v;p.x-=p.v*.15;if(p.y>H){p.y=-p.l;p.x=Math.random()*W*1.1}}
+        requestAnimationFrame(tick)}
+      size();addEventListener('resize',size);tick();
+    })();
+    </script>
 </body>
 </html>
