@@ -5,48 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/webp" href="img/Camisas Turbo Collection/logo.webp">
     <title>Turbo Club - Programa de Fidelidade | Turbo Collection</title>
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+      .coming-soon {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 360px;
+        display: grid;
+        place-items: center;
+        padding: 64px 24px;
+        border-top: 1px solid rgba(255,255,255,.08);
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        background: #080808;
+      }
+
+      .coming-soon__art {
+        position: absolute;
+        z-index: -2;
+        inset: -24px;
+        width: calc(100% + 48px);
+        height: calc(100% + 48px);
+        opacity: .72;
+        filter: blur(8px);
+        transform: scale(1.04);
+      }
+
+      .coming-soon::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(5,5,5,.82),
+          rgba(5,5,5,.48),
+          rgba(5,5,5,.82)
+        );
+      }
+
+      .coming-soon__content {
+        width: min(100%, 760px);
+        text-align: center;
+      }
+
+      .coming-soon__eyebrow {
+        display: inline-block;
+        margin-bottom: 14px;
+        color: #f0f0f0;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      .coming-soon__title {
+        margin: 0;
+        color: #f33434;
+        font-family: var(--display);
+        font-size: clamp(42px, 8vw, 88px);
+        line-height: .95;
+        letter-spacing: 2px;
+        text-shadow: 0 0 24px rgba(243,52,52,.5);
+      }
+
+      .coming-soon__text {
+        max-width: 560px;
+        margin: 18px auto 0;
+        color: #ededed;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 600px) {
+        .coming-soon {
+          min-height: 300px;
+          padding: 48px 20px;
+        }
+
+        .coming-soon__art {
+          filter: blur(6px);
+        }
+      }
+    </style>
 </head>
+
 <body>
 
     <!-- Dynamic Cursor -->
     <div id="cursor-dot"></div>
 
     <!-- ===== HEADER ===== -->
-<header id="site-header">
-  <div class="wrap">
-    <a href="index.html" class="logo">TUR<span>BO</span>COLLECTION</a>
+    <header id="site-header">
+      <div class="wrap">
+        <a href="index.html" class="logo">TUR<span>BO</span>COLLECTION</a>
 
-    <!-- Menu Principal (Desktop e Overlay Mobile) -->
-    <nav class="main-nav" id="mobile-menu">
-      <ul>
-        <li><a href="vermais.html">Produtos</a></li>
-        <li><a href="sobre.html">Sobre</a></li>
-        <li><a href="faq.html">Ajuda</a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
-    </nav>
+        <!-- Menu Principal (Desktop e Overlay Mobile) -->
+        <nav class="main-nav" id="mobile-menu">
+          <ul>
+            <li><a href="vermais.html">Produtos</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="faq.html">Ajuda</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
 
-    <div class="header-icons">
-     <div class="header-icons">
-      <button class="icon-btn" aria-label="Buscar">
-        <img src="img/icone/search_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
-      </button>
-      
-      <!-- Botão Hamburger com ID adicionado -->
-      <button class="burger-btn" id="burger-btn" aria-label="Abrir Menu">
-        <img src="img/icone/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
-      </button>
-      
-        <button class="icon-btn" id="btn-abrir-carrinho" aria-label="Sacola">
-        <img src="img/icone/shopping_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
-        <span class="cart-count">0</span>
-      </button>
-    </div>
-  </div>
-</header>
+        <div class="header-icons">
+          <div class="header-icons">
+            <button class="icon-btn" aria-label="Buscar">
+              <img src="img/icone/search_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+            </button>
+
+            <!-- Botão Hamburger -->
+            <button class="burger-btn" id="burger-btn" aria-label="Abrir Menu">
+              <img src="img/icone/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+            </button>
+
+            <button class="icon-btn" id="btn-abrir-carrinho" aria-label="Sacola">
+              <img src="img/icone/shopping_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" width="22" height="22">
+              <span class="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
     <main>
       <!-- HERO SEÇÃO -->
       <section class="hero" style="min-height: 50vh; align-items: flex-end; padding-bottom: 40px;">
@@ -68,7 +155,7 @@
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 40px;">
-            
+
             <!-- PASSO 1 -->
             <div style="background: var(--bg-alt); border: 1px solid var(--line); padding: 32px 24px; position: relative;">
               <span style="font-family: var(--mono); font-size: 12px; color: var(--neon); letter-spacing: 2px;">ETAPA 01</span>
@@ -103,7 +190,7 @@
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; background: var(--line); border: 1px solid var(--line); margin-top: 40px;">
-            
+
             <!-- CATEGORIA 1 -->
             <div style="background: var(--bg); padding: 36px 28px; display: flex; flex-direction: column; justify-content: space-between;">
               <div>
@@ -147,80 +234,134 @@
 
           </div>
 
-          <div style="margin-top: 60px; text-align: center;">
+          <!-- <div style="margin-top: 60px; text-align: center;">
             <a href="contato.html" class="btn btn-primary" style="padding: 20px 40px;">Quero me Cadastrar</a>
-          </div>
+          </div> -->
+        </div>
+      </section>
 
+      <!-- NOVIDADES EM BREVE -->
+      <section class="coming-soon" aria-labelledby="coming-soon-title">
+        <svg class="coming-soon__art" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="garage-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#252525" />
+              <stop offset=".52" stop-color="#101010" />
+              <stop offset="1" stop-color="#320b0b" />
+            </linearGradient>
+            <linearGradient id="car-paint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#555" />
+              <stop offset="1" stop-color="#111" />
+            </linearGradient>
+          </defs>
+
+          <rect width="1600" height="600" fill="url(#garage-bg)" />
+          <path d="M0 82H1600M0 115H1600M130 0V270M1470 0V270" stroke="#858585" stroke-opacity=".25" stroke-width="5" />
+          <path d="M80 160H510M1090 160H1520" stroke="#ee2929" stroke-opacity=".62" stroke-width="9" />
+          <path d="M0 470H1600" stroke="#aaa" stroke-opacity=".23" stroke-width="4" />
+          <path d="M0 510H1600M120 545H1480" stroke="#777" stroke-opacity=".16" stroke-width="3" />
+          <ellipse cx="810" cy="455" rx="500" ry="74" fill="#e51f1f" opacity=".18" />
+
+          <path d="M350 420L405 352L535 321L625 260H1000L1105 345L1220 375L1285 424L1260 463H330Z"
+                fill="url(#car-paint)" stroke="#a6a6a6" stroke-opacity=".65" stroke-width="7" />
+          <path d="M590 316L650 278H970L1044 340H560Z"
+                fill="#171717" stroke="#aaa" stroke-opacity=".42" stroke-width="5" />
+          <path d="M710 280V337M900 280V337"
+                stroke="#aaa" stroke-opacity=".35" stroke-width="5" />
+          <path d="M375 399L450 381M1190 389L1245 404"
+                stroke="#f22" stroke-width="14" stroke-linecap="round" />
+
+          <circle cx="500" cy="446" r="67" fill="#080808" stroke="#aaa" stroke-opacity=".6" stroke-width="10" />
+          <circle cx="500" cy="446" r="30" fill="#555" />
+          <circle cx="1110" cy="446" r="67" fill="#080808" stroke="#aaa" stroke-opacity=".6" stroke-width="10" />
+          <circle cx="1110" cy="446" r="30" fill="#555" />
+          <path d="M180 220L300 220M1320 220L1450 220"
+                stroke="#eee" stroke-opacity=".22" stroke-width="6" />
+        </svg>
+
+        <div class="coming-soon__content">
+          <span class="coming-soon__eyebrow">Aguarde a próxima novidade</span>
+          <h2 class="coming-soon__title" id="coming-soon-title">EM BREVE</h2>
+          <p class="coming-soon__text">
+            Estamos preparando novidades para quem vive a cultura automotiva.
+            Fique de olho na Turbo Collection.
+          </p>
         </div>
       </section>
     </main>
 
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#" class="logo">TUR<span style="color:var(--neon)">BO</span>COLLECTION</a>
-        <p>Streetwear pra quem vive a cultura automotiva. Camisetas oversized, estampas exclusivas, drops limitados.</p>
-        <div class="footer-social">
-         <a href="https://instagram.com/turbocollectionoficial" aria-label="Instagram" style="border: none;" target="_blank" rel="noopener noreferrer">
-            <img src="img/Instagram.png" alt="Instagram" width="24" height="24">
-            </a><a href="https://tiktok.com/turbo.collectionoficial" aria-label="TikTok" style="border: none;" target="_blank" rel="noopener noreferrer">
-            <img src="img/tik tok.webp" alt="TikTok" width="24" height="24">
-            </a>
-          <!-- <a href="https://youtube.com/seu-perfil" aria-label="Youtube" style="border: none;" target="_blank" rel="noopener noreferrer">
-            <img src="img/youtube.webp" alt="" width="24" height="24">
-            </a> -->
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#" class="logo">TUR<span style="color:var(--neon)">BO</span>COLLECTION</a>
+            <p>Streetwear pra quem vive a cultura automotiva. Camisetas oversized, estampas exclusivas, drops limitados.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com/turbocollectionoficial" aria-label="Instagram" style="border: none;" target="_blank" rel="noopener noreferrer">
+                <img src="img/Instagram.png" alt="Instagram" width="24" height="24">
+              </a>
+              <a href="https://tiktok.com/turbo.collectionoficial" aria-label="TikTok" style="border: none;" target="_blank" rel="noopener noreferrer">
+                <img src="img/tik tok.webp" alt="TikTok" width="24" height="24">
+              </a>
+              <!-- <a href="https://youtube.com/seu-perfil" aria-label="Youtube" style="border: none;" target="_blank" rel="noopener noreferrer">
+                <img src="img/youtube.webp" alt="" width="24" height="24">
+              </a> -->
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ajuda</h4>
+            <ul>
+              <li><a href="trocas.html">Trocas e devoluções</a></li>
+              <li><a href="frete.html">Prazo de frete</a></li>
+              <li><a href="guia-tamanhos.html">Guia de tamanhos</a></li>
+              <li><a href="faq.html">Perguntas frequentes</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Institucional</h4>
+            <ul>
+              <li><a href="sobre.html">Sobre a marca</a></li>
+              <li><a href="contato.html">Contato</a></li>
+              <li><a href="termos.html">Termos de uso</a></li>
+              <li><a href="privacidade.html">Privacidade</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Drops exclusivos</h4>
+            <ul>
+              <li><a href="#newsletter">Cadastrar e-mail</a></li>
+              <li><a href="fidelidade.html">Programa de fidelidade</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 TURBO COLLECTION. Todos os direitos reservados.</p>
+          <div class="payment-icons">
+            <span>PIX</span><span>VISA</span><span>MASTER</span><span>BOLETO</span>
+          </div>
         </div>
       </div>
-      <div class="footer-col">
-        <h4>Ajuda</h4>
-        <ul>
-          <li><a href="trocas.html">Trocas e devoluções</a></li>
-          <li><a href="frete.html">Prazo de frete</a></li>
-          <li><a href="guia-tamanhos.html">Guia de tamanhos</a></li>
-          <li><a href="faq.html">Perguntas frequentes</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Institucional</h4>
-        <ul>
-          <li><a href="sobre.html">Sobre a marca</a></li>
-           <li><a href="contato.html">Contato</a></li>
-          <li><a href="termos.html">Termos de uso</a></li>
-          <li><a href="privacidade.html">Privacidade</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Drops exclusivos</h4>
-        <ul>
-          <li><a href="#newsletter">Cadastrar e-mail</a></li>
-          <li><a href="fidelidade.html">Programa de fidelidade</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 TURBO COLLECTION. Todos os direitos reservados.</p>
-      <div class="payment-icons">
-        <span>PIX</span><span>VISA</span><span>MASTER</span><span>BOLETO</span>
-      </div>
-    </div>
-  </div>
-</footer>
+    </footer>
 
     <!-- Script leve para cursor -->
-    <!-- <script>
+    <!--
+    <script>
       const dot = document.getElementById('cursor-dot');
-      if(dot) {
+      if (dot) {
         window.addEventListener('mousemove', e => {
           dot.style.left = e.clientX + 'px';
           dot.style.top = e.clientY + 'px';
         });
       }
-    </script> -->
-  
-  <script src="script.js"></script>
-  <script src="carrinho.js"></script>
+    </script>
+    -->
 
+    <script src="script.js"></script>
+    <script src="carrinho.js"></script>
 </body>
 </html>
