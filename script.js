@@ -290,4 +290,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
+  // ===== CARROSSEL INFINITO DOS CLIENTES =====
+(function () {
+  const track = document.querySelector('.ugc-track');
+  if (!track) return;
+
+  const carousel = track.parentElement;
+  const originals = Array.from(track.children);
+  const total = originals.length;
+
+  // duplica as fotos para o loop ficar sem emenda
+  originals.forEach(function (item) {
+    const clone = item.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    const img = clone.querySelector('img');
+    if (img) img.alt = '';
+    track.appendChild(clone);
+  });
+
+  let x = 0;
+  const speed = 0.6;   // aumente para mais rápido, diminua para mais lento
+  let paused = false;
+
+  carousel.addEventListener('mouseenter', function () { paused = true; });
+  carousel.addEventListener('mouseleave', function () { paused = false; });
+  carousel.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+  carousel.addEventListener('touchend', function () { paused = false; });
+
+  function step() {
+    if (!paused) {
+      x -= speed;
+      // distância de um conjunto completo (inclui o gap)
+      const loopWidth = track.children[total].offsetLeft - track.children[0].offsetLeft;
+      if (-x >= loopWidth) x += loopWidth;
+      track.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+    }
+    requestAnimationFrame(step);
+  }
+
+  requestAnimationFrame(step);
+})();
 });
